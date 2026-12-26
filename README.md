@@ -1,123 +1,48 @@
-# HelBERT 👨‍⚖️
+# HelBERT
 
-⚖📝 **HelBERT** é um repositório completo para pré-treinamento, fine-tuning, avaliação e análise de modelos de linguagem baseados em BERT, com foco em textos de Editais de Licitações e domínio jurídico-administrativo brasileiro.
+Modelo de linguagem baseado em BERT, pré-treinado em textos de editais de licitação e documentos do domínio jurídico-administrativo brasileiro.
 
----
+O HelBERT foi desenvolvido como trabalho de conclusão de curso em Ciência da Computação na UFPI. A proposta é simples: modelos de linguagem genéricos conhecem mal o vocabulário e as estruturas de editais públicos, e um modelo pré-treinado nesse domínio tende a se sair melhor em tarefas como classificação de documentos e reconhecimento de entidades nomeadas.
 
-## Sumário
+O modelo está publicado no Hugging Face: [vic35get/HelBERT-base](https://huggingface.co/vic35get/HelBERT-base).
 
-- [Sobre o Projeto](#sobre-o-projeto)
-- [Estrutura do Repositório](#estrutura-do-repositório)
-- [Pré-treinamento do HelBERT](#pré-treinamento-do-helbert)
-- [Fine-tuning e Avaliação](#fine-tuning-e-avaliação)
-- [Como Executar](#como-executar)
-- [Resultados e Métricas](#resultados-e-métricas)
-- [HelBERT no Hugging Face 🤗](#helbert-no-hugging-face-🤗)
+## O que há neste repositório
 
----
+- Pré-treinamento do modelo com Masked Language Modeling a partir de corpora de editais.
+- Fine-tuning para tarefas específicas, incluindo classificação de textos e reconhecimento de entidades nomeadas.
+- Avaliação e cálculo de métricas dos modelos treinados.
+- Scripts de limpeza, preparação de dados e visualização de resultados.
+- Experimentos com destilação de modelos e modelagem de sequências longas.
 
-## Sobre o Projeto
+## Estrutura
 
-Este repositório contém todo o pipeline para:
-- **Pré-treinamento** de modelos BERT no domínio de licitações públicas.
-- **Fine-tuning** para tarefas específicas (classificação, NER, etc).
-- **Avaliação** e análise de métricas dos modelos.
-- **Scripts utilitários** para limpeza, preparação de dados e visualização de resultados.
+O código principal fica em `Codigos/`, organizado por etapa do pipeline:
 
-O HelBERT foi treinado do zero utilizando grandes volumes de editais e documentos públicos, visando melhorar o desempenho em tarefas jurídicas e administrativas.
+- `BaseDeDados/`: limpeza, preparação e manipulação de datasets.
+- `PreTreinamento/`: scripts de pré-treinamento do HelBERT.
+- `FineTuning/`: fine-tuning e avaliação por tarefa, como classificação e entidades nomeadas.
+- `CalculoMetricasHelBERTs/`: cálculo e análise de métricas.
+- `Distilled/`: técnicas de destilação de modelos.
+- `LSG/`: métodos para modelagem de sequências longas.
+- `Graficos/`: geração de gráficos e visualizações.
+- `utils/`: funções utilitárias.
 
----
-
-## Estrutura do Repositório
-
-A pasta principal de código é [`Codigos/`](Codigos/), organizada da seguinte forma:
-
-- **BaseDeDados/**: Scripts de limpeza, preparação e manipulação de datasets.
-- **CalculoMetricasHelBERTs/**: Cálculo e análise de métricas dos modelos.
-- **Distilled/**: Técnicas de destilação de modelos.
-- **FineTuning/**: Scripts para fine-tuning e avaliação em diferentes tarefas (Classificação, NER, etc).
-- **Graficos/**: Geração de gráficos e visualizações.
-- **LSG/**: Métodos para long sequence modeling.
-- **PreTreinamento/**: Scripts para pré-treinamento do HelBERT.
-- **utils/**: Funções utilitárias para manipulação de arquivos, métricas, etc.
-
-Além disso, o repositório contém exemplos de datasets, modelos treinados e resultados de experimentos.
-
----
-
-## Pré-treinamento do HelBERT
-
-O pré-treinamento do HelBERT é realizado a partir de grandes corpora de editais, utilizando scripts em [`Codigos/PreTreinamento/`](Codigos/PreTreinamento/). O processo inclui:
-- Limpeza e normalização dos textos ([`cleaner_pretreinamento.py`](Codigos/BaseDeDados/cleaner_pretreinamento.py))
-- Tokenização e preparação dos dados
-- Treinamento do modelo BERT com Masked Language Modeling
-
----
-
-## Fine-tuning e Avaliação
-
-O fine-tuning é realizado para diferentes tarefas, como:
-- **Classificação de textos** ([`FineTuning/Classificacao/`](Codigos/FineTuning/Classificacao/))
-- **Reconhecimento de Entidades Nomeadas (NER)** ([`FineTuning/EntidadesNomeadas/`](Codigos/FineTuning/EntidadesNomeadas/))
-- **Outras tarefas específicas** (Fertilidade, Objetos, etc)
-
-Scripts de avaliação e cálculo de métricas estão disponíveis em [`CalculoMetricasHelBERTs/`](Codigos/CalculoMetricasHelBERTs/) e [`FineTuning/*/`](Codigos/FineTuning/).
-
----
-
-## Como Executar
-
-1. **Instale as dependências:**
-   ```bash
-   pip install -r requirements.txt
-
-2. **Prepare os dados:**
-
-Utilize os scripts em Codigos/BaseDeDados/ para limpeza e preparação dos datasets.
-
-3. **Pré-treine o modelo:**
-
-Execute os scripts em Codigos/PreTreinamento/ para treinar o HelBERT do zero.
-
-4. **Fine-tuning e avaliação:**
-
-Utilize os scripts em Codigos/FineTuning/ para treinar e avaliar o modelo em tarefas específicas.
-
-5. **Visualize os resultados:**
-
-Gere gráficos e relatórios com os notebooks em Codigos/Graficos/ e Codigos/CalculoMetricasHelBERTs/.
-
----
-
-## Resultados e Métricas
-
-Os resultados dos experimentos, métricas de avaliação e comparações com outros modelos estão disponíveis em:
-
-Codigos/CalculoMetricasHelBERTs/metricas_modelos.json
-
-Notebooks de análise em Codigos/CalculoMetricasHelBERTs/
-
----
-
-## HelBERT no Hugging Face 🤗
-
-O modelo **HelBERT-base** está disponível publicamente no [Hugging Face Hub](https://huggingface.co/vic35get/HelBERT-base):
-
-[![Hugging Face](https://img.shields.io/badge/HuggingFace-HelBERT--base-yellow?logo=huggingface)](https://huggingface.co/vic35get/HelBERT-base)
-
-
-### Como utilizar o HelBERT-base
-
-Você pode importar e utilizar o modelo diretamente em seu código Python com a biblioteca `transformers`:
+## Como usar o modelo
 
 ```python
-from transformers import AutoTokenizer, AutoModel
+from transformers import AutoTokenizer, AutoModelForMaskedLM
 
 tokenizer = AutoTokenizer.from_pretrained("vic35get/HelBERT-base")
-model = AutoModel.from_pretrained("vic35get/HelBERT-base")
+model = AutoModelForMaskedLM.from_pretrained("vic35get/HelBERT-base")
+```
 
-# Exemplo de uso
-inputs = tokenizer("Exemplo de texto jurídico para o HelBERT.", return_tensors="pt")
-outputs = model(**inputs)
+## Como executar o pipeline
 
----
+1. Instale as dependências com `pip install -r requirements.txt`.
+2. Prepare os dados com os scripts em `Codigos/BaseDeDados/`.
+3. Execute o pré-treinamento com os scripts em `Codigos/PreTreinamento/`.
+4. Faça o fine-tuning para a tarefa desejada com os scripts em `Codigos/FineTuning/`.
+
+## Autor
+
+Victor Ribeiro da Silva. Contato pelo [LinkedIn](https://www.linkedin.com/in/victor-ribeiro-silvaa) e pelo [Hugging Face](https://huggingface.co/vic35get).
