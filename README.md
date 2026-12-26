@@ -43,6 +43,3 @@ model = AutoModelForMaskedLM.from_pretrained("vic35get/HelBERT-base")
 3. Execute o pré-treinamento com os scripts em `Codigos/PreTreinamento/`.
 4. Faça o fine-tuning para a tarefa desejada com os scripts em `Codigos/FineTuning/`.
 
-## Autor
-
-Victor Ribeiro da Silva. Contato pelo [LinkedIn](https://www.linkedin.com/in/victor-ribeiro-silvaa) e pelo [Hugging Face](https://huggingface.co/vic35get).
